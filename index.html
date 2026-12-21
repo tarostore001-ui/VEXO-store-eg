@@ -15,6 +15,7 @@
       --muted: #a1a1aa;
       --border: rgba(255, 255, 255, 0.1);
       --green: #16a34a;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,8 +29,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(12, 12, 15, 0.92);
+      z-index: 40;
+      background: rgba(12, 12, 15, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -37,7 +38,7 @@
     .nav {
       max-width: 1120px;
       margin: auto;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,12 +57,13 @@
       display: flex;
       gap: 8px;
       flex: 1;
-      max-width: 440px;
+      max-width: 420px;
+      min-width: 180px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-2);
@@ -77,42 +79,60 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
-    .btn-gold {
-      background: var(--gold);
-      color: #111;
-    }
-
+    .btn-gold { background: var(--gold); color: #111; }
     .btn-gold:hover { opacity: 0.92; }
 
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-      width: 100%;
-      font-size: 1rem;
-    }
-
+    .btn-green { background: var(--green); color: #fff; width: 100%; font-size: 1rem; }
     .btn-ghost {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
+    .cart-toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge {
+      background: var(--gold);
+      color: #111;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
     .hero {
       max-width: 1120px;
-      margin: 24px auto 10px;
-      padding: 28px 20px;
+      margin: 20px auto 10px;
+      padding: 24px 20px;
       border-radius: 18px;
       background: linear-gradient(135deg, #17171f 0%, #0f0f13 100%);
       border: 1px solid var(--gold-soft);
     }
 
-    .hero h1 { font-size: 1.7rem; color: var(--gold); margin-bottom: 6px; }
+    .hero h1 { font-size: 1.65rem; color: var(--gold); margin-bottom: 6px; }
     .hero p { color: var(--muted); }
 
     .filters {
@@ -143,21 +163,13 @@
 
     .container {
       max-width: 1120px;
-      margin: 16px auto 60px;
+      margin: 16px auto 40px;
       padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .container { grid-template-columns: 1fr; }
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -172,7 +184,7 @@
 
     .card img {
       width: 100%;
-      height: 220px;
+      height: 230px;
       object-fit: cover;
       background: var(--card-2);
     }
@@ -187,724 +199,77 @@
 
     .cat { color: var(--gold); font-size: 0.8rem; font-weight: 700; }
     .title { font-size: 1.05rem; font-weight: 700; }
-    .price { font-size: 1.1rem; font-weight: 800; color: var(--gold); margin-top: auto; }
+    .price { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
 
-    .cart {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      position: sticky;
-      top: 82px;
-    }
-
-    .cart h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--gold); }
-
-    .cart-item {
+    .size-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
     }
 
-    .qty-box { display: flex; align-items: center; gap: 6px; }
-    .qty-box button {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+    .size-btn {
+      min-width: 38px;
+      padding: 5px 8px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
       cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .summary { margin: 14px 0; display: grid; gap: 6px; font-size: 0.95rem; }
-    .summary .total { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
-
-    .form-grid { display: grid; gap: 10px; margin-top: 10px; }
-    .empty { color: var(--muted); text-align: center; padding: 18px 0; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav">
-      <div class="brand">VEXO STORE</div>
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="ابحث عن منتج..." />
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h1>VEXO STORE</h1>
-    <p>تشكيلة مختارة من الأزياء — اطلب بسهولة وأكد أوردرك مباشرة على واتساب.</p>
-  </section>
-
-  <div class="filters" id="filters"></div>
-
-  <main class="container">
-    <section class="grid" id="productsGrid"></section>
-
-    <aside class="cart">
-      <h2>سلة الطلبات</h2>
-      <div id="cartItems"></div>
-
-      <div class="summary">
-        <div>المنتجات: <span id="subtotalText">0 جنيه</span></div>
-        <div>الشحن: <span id="shippingText">60 جنيه</span></div>
-        <div class="total">الإجمالي النهائي: <span id="totalText">60 جنيه</span></div>
-      </div>
-
-      <form class="form-grid" id="orderForm">
-        <input id="customerName" type="text" placeholder="الاسم الكامل" required />
-        <input id="customerPhone" type="tel" placeholder="رقم الموبايل" required />
-        <select id="governorate">
-          <option value="القاهرة|60">القاهرة (60 جنيه)</option>
-          <option value="الجيزة|60">الجيزة (60 جنيه)</option>
-          <option value="الإسكندرية|80">الإسكندرية (80 جنيه)</option>
-          <option value="الدلتا|85">الدلتا (85 جنيه)</option>
-          <option value="الصعيد|100">الصعيد (100 جنيه)</option>
-        </select>
-        <textarea id="address" rows="2" placeholder="العنوان بالتفصيل" required></textarea>
-        <button class="btn btn-green" type="submit">تأكيد الطلب عبر واتساب</button>
-      </form>
-    </aside>
-  </main>
-
-  <script>
-    const WHATSAPP_NUMBER = "201061260225";
-
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "تيشيرت أوفرسايز VEXO أسود",
-        category: "رجالي",
-        price: 550,
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 2,
-        name: "هودي قطن تقيل ذهبي مطفي",
-        category: "هوديز",
-        price: 950,
-        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 3,
-        name: "جاكيت كاجوال نسائي عصري",
-        category: "نسائي",
-        price: 1100,
-        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 4,
-        name: "بنطلون كارجو عملي",
-        category: "رجالي",
-        price: 750,
-        image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
-
-    const CATEGORIES = ["الكل", "رجالي", "نسائي", "هوديز"];
-    let activeCategory = "الكل";
-    let searchQuery = "";
-    const cart = new Map();
-
-    const filtersEl = document.getElementById("filters");
-    const productsGridEl = document.getElementById("productsGrid");
-    const cartItemsEl = document.getElementById("cartItems");
-    const subtotalText = document.getElementById("subtotalText");
-    const shippingText = document.getElementById("shippingText");
-    const totalText = document.getElementById("totalText");
-    const govSelect = document.getElementById("governorate");
-
-    function renderFilters() {
-      filtersEl.innerHTML = CATEGORIES.map(cat => `
-        <button class="chip ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
-      `).join("");
-
-      filtersEl.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderProducts();
-        });
-      });
-    }
-
-    function renderProducts() {
-      const list = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchSearch;
-      });
-
-      productsGridEl.innerHTML = list.map(p => `
-        <article class="card">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <div class="card-body">
-            <span class="cat">${p.category}</span>
-            <h3 class="title">${p.name}</h3>
-            <div class="price">${p.price.toLocaleString()} جنيه</div>
-            <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف للسلة</button>
-          </div>
-        </article>
-      `).join("") || `<p class="empty">لا توجد منتجات مطابقة.</p>`;
-    }
-
-    window.addToCart = function (id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (!item) return;
-      const current = cart.get(id);
-      cart.set(id, { ...item, qty: current ? current.qty + 1 : 1 });
-      renderCart();
-    };
-
-    window.changeQty = function (id, delta) {
-      const current = cart.get(id);
-      if (!current) return;
-      const nextQty = current.qty + delta;
-      if (nextQty <= 0) cart.delete(id);
-      else cart.set(id, { ...current, qty: nextQty });
-      renderCart();
-    };
-
-    function getShipping() {
-      return Number(govSelect.value.split("|")[1] || 60);
-    }
-
-    function renderCart() {
-      const items = [...cart.values()];
-      if (!items.length) {
-        cartItemsEl.innerHTML = `<p class="empty">السلة فارغة حاليًا.</p>`;
-      } else {
-        cartItemsEl.innerHTML = items.map(item => `
-          <div class="cart-item">
-            <div>
-              <div><strong>${item.name}</strong></div>
-              <small>${(item.price * item.qty).toLocaleString()} جنيه</small>
-            </div>
-            <div class="qty-box">
-              <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const shipping = items.length ? getShipping() : 0;
-      const total = subtotal + shipping;
-
-      subtotalText.textContent = `${subtotal.toLocaleString()} جنيه`;
-      shippingText.textContent = `${shipping.toLocaleString()} جنيه`;
-      totalText.textContent = `${total.toLocaleString()} جنيه`;
-    }
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value.trim();
-      renderProducts();
-    });
-
-    govSelect.addEventListener("change", renderCart);
-
-    document.getElementById("orderForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const items = [...cart.values()];
-      if (!items.length) {
-        alert("أضف منتجًا واحدًا على الأقل إلى السلة أولًا.");
-        return;
-      }
-
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const [gov, shipCost] = govSelect.value.split("|");
-      const address = document.getElementById("address").value.trim();
-      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const shipping = Number(shipCost);
-      const total = subtotal + shipping;
-
-      const lines = items.map(i => `• ${i.name} × ${i.qty} = ${(i.price * i.qty).toLocaleString()} جنيه`).join("\n");
-      const message =
-`طلب جديد — VEXO STORE
-الاسم: ${name}
-الموبايل: ${phone}
-المحافظة: ${gov}
-العنوان: ${address}
-
-المنتجات:
-${lines}
-
-المنتجات: ${subtotal.toLocaleString()} جنيه
-الشحن: ${shipping.toLocaleString()} جنيه
-الإجمالي النهائي: ${total.toLocaleString()} جنيه`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-    });
-
-    renderFilters();
-    renderProducts();
-    renderCart();
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VEXO STORE — متجر أزياء</title>
-  <style>
-    :root {
-      --bg: #0c0c0f;
-      --card: #15151a;
-      --card-2: #1c1c24;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --border: rgba(255, 255, 255, 0.1);
-      --green: #16a34a;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(12, 12, 15, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1120px;
-      margin: auto;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 1px;
+    .size-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
       color: var(--gold);
     }
 
-    .search-row {
-      display: flex;
-      gap: 8px;
-      flex: 1;
-      max-width: 440px;
+    /* Drawer Cart */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      display: none;
     }
 
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
+    .overlay.open { display: block; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #111;
-    }
-
-    .btn-gold:hover { opacity: 0.92; }
-
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-      width: 100%;
-      font-size: 1rem;
-    }
-
-    .btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .hero {
-      max-width: 1120px;
-      margin: 24px auto 10px;
-      padding: 28px 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #17171f 0%, #0f0f13 100%);
-      border: 1px solid var(--gold-soft);
-    }
-
-    .hero h1 { font-size: 1.7rem; color: var(--gold); margin-bottom: 6px; }
-    .hero p { color: var(--muted); }
-
-    .filters {
-      max-width: 1120px;
-      margin: 14px auto;
-      padding: 0 16px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(400px, 100%);
+      height: 100vh;
       background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .chip.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 16px auto 60px;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .container { grid-template-columns: 1fr; }
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background: var(--card-2);
-    }
-
-    .card-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .cat { color: var(--gold); font-size: 0.8rem; font-weight: 700; }
-    .title { font-size: 1.05rem; font-weight: 700; }
-    .price { font-size: 1.1rem; font-weight: 800; color: var(--gold); margin-top: auto; }
-
-    .cart {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-right: 1px solid var(--border);
+      z-index: 70;
       padding: 18px;
-      position: sticky;
-      top: 82px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .cart h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--gold); }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .drawer-head h2 { font-size: 1.15rem; color: var(--gold); }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-
-    .qty-box { display: flex; align-items: center; gap: 6px; }
-    .qty-box button {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .summary { margin: 14px 0; display: grid; gap: 6px; font-size: 0.95rem; }
-    .summary .total { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
-
-    .form-grid { display: grid; gap: 10px; margin-top: 10px; }
-    .empty { color: var(--muted); text-align: center; padding: 18px 0; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav">
-      <div class="brand">VEXO STORE</div>
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="ابحث عن منتج..." />
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h1>VEXO STORE</h1>
-    <p>تشكيلة مختارة من الأزياء — اطلب بسهولة وأكد أوردرك مباشرة على واتساب.</p>
-  </section>
-
-  <div class="filters" id="filters"></div>
-
-  <main class="container">
-    <section class="grid" id="productsGrid"></section>
-
-    <aside class="cart">
-      <h2>سلة الطلبات</h2>
-      <div id="cartItems"></div>
-
-      <div class="summary">
-        <div>المنتجات: <span id="subtotalText">0 جنيه</span></div>
-        <div>الشحن: <span id="shippingText">60 جنيه</span></div>
-        <div class="total">الإجمالي النهائي: <span id="totalText">60 جنيه</span></div>
-      </div>
-
-      <form class="form-grid" id="orderForm">
-        <input id="customerName" type="text" placeholder="الاسم الكامل" required />
-        <input id="customerPhone" type="tel" placeholder="رقم الموبايل" required />
-        <select id="governorate">
-          <option value="القاهرة|60">القاهرة (60 جنيه)</option>
-          <option value="الجيزة|60">الجيزة (60 جنيه)</option>
-          <option value="الإسكندرية|80">الإسكندرية (80 جنيه)</option>
-          <option value="الدلتا|85">الدلتا (85 جنيه)</option>
-          <option value="الصعيد|100">الصعيد (100 جنيه)</option>
-        </select>
-        <textarea id="address" rows="2" placeholder="العنوان بالتفصيل" required></textarea>
-        <button class="btn btn-green" type="submit">تأكيد الطلب عبر واتساب</button>
-      </form>
-    </aside>
-  </main>
-
-  <script>
-    const WHATSAPP_NUMBER = "201061260225";
-
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "تيشيرت أوفرسايز VEXO أسود",
-        category: "رجالي",
-        price: 550,
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 2,
-        name: "هودي قطن تقيل ذهبي مطفي",
-        category: "هوديز",
-        price: 950,
-        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 3,
-        name: "جاكيت كاجوال نسائي عصري",
-        category: "نسائي",
-        price: 1100,
-        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: 4,
-        name: "بنطلون كارجو عملي",
-        category: "رجالي",
-        price: 750,
-        image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
-
-    const CATEGORIES = ["الكل", "رجالي", "نسائي", "هوديز"];
-    let activeCategory = "الكل";
-    let searchQuery = "";
-    const cart = new Map();
-
-    const filtersEl = document.getElementById("filters");
-    const productsGridEl = document.getElementById("productsGrid");
-    const cartItemsEl = document.getElementById("cartItems");
-    const subtotalText = document.getElementById("subtotalText");
-    const shippingText = document.getElementById("shippingText");
-    const totalText = document.getElementById("totalText");
-    const govSelect = document.getElementById("governorate");
-
-    function renderFilters() {
-      filtersEl.innerHTML = CATEGORIES.map(cat => `
-        <button class="chip ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
-      `).join("");
-
-      filtersEl.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderFilters();
-          renderProducts();
-        });
-      });
-    }
-
-    function renderProducts() {
-      const list = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchSearch;
-      });
-
-      productsGridEl.innerHTML = list.map(p => `
-        <article class="card">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <div class="card-body">
-            <span class="cat">${p.category}</span>
-            <h3 class="title">${p.name}</h3>
-            <div class="price">${p.price.toLocaleString()} جنيه</div>
-            <button class="btn btn-gold" onclick="addToCart(${p.id})">أضف للسلة</button>
-          </div>
-        </article>
-      `).join("") || `<p class="empty">لا توجد منتجات مطابقة.</p>`;
-    }
-
-    window.addToCart = function (id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (!item) return;
-      const current = cart.get(id);
-      cart.set(id, { ...item, qty: current ? current.qty + 1 : 1 });
-      renderCart();
-    };
-
-    window.changeQty = function (id, delta) {
-      const current = cart.get(id);
-      if (!current) return;
-      const nextQty = current.qty + delta;
-      if (nextQty <= 0) cart.delete(id);
-      else cart.set(id, { ...current, qty: nextQty });
-      renderCart();
-    };
-
-    function getShipping() {
-      return Number(govSelect.value.split("|")[1] || 60);
-    }
-
-    function renderCart() {
-      const items = [...cart.values()];
-      if (!items.length) {
-        cartItemsEl.innerHTML = `<p class="empty">السلة فارغة حاليًا.</p>`;
-      } else {
-        cartItemsEl.innerHTML = items.map(item => `
-          <div class="cart-item">
-            <div>
-              <div><strong>${item.name}</strong></div>
-              <small>${(item.price * item.qty).toLocaleString()} جنيه</small>
-            </div>
-            <div class="qty-box">
-              <button type="button" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const shipping = items.length ? getShipping() : 0;
-      const total = subtotal + shipping;
-
-      subtotalText.textContent = `${subtotal.toLocaleString()} جنيه`;
-      shippingText.textContent = `${shipping.toLocaleString()} جنيه`;
-      totalText.textContent = `${total.toLocaleString()} جنيه`;
-    }
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      searchQuery = e.target.value.trim();
-      renderProducts();
-    });
-
-    govSelect.addEventListener("change", renderCart);
-
-    document.getElementById("orderForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const items = [...cart.values()];
-      if (!items.length) {
-        alert("أضف منتجًا واحدًا على الأقل إلى السلة أولًا.");
-        return;
-      }
-
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const [gov, shipCost] = govSelect.value.split("|");
-      const address = document.getElementById("address").value.trim();
-      const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const shipping = Number(shipCost);
-      const total = subtotal + shipping;
-
-      const lines = items.map(i => `• ${i.name} × ${i.qty} = ${(i.price * i.qty).toLocaleString()} جنيه`).join("\n");
-      const message =
-`طلب جديد — VEXO STORE
-الاسم: ${name}
-الموبايل: ${phone}
-المحافظة: ${gov}
-العنوان: ${address}
-
-المنتجات:
-${lines}
-
-المنتجات: ${subtotal.toLocaleString()} جنيه
-الشحن: ${shipping.toLocaleString()} جنيه
-الإجمالي النهائي: ${total.toLocaleString()} جنيه`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-    });
-
-    renderFilters();
-    renderProducts();
-    renderCart();
-  </script>
-</body>
-</html>
+      padding: 10px
